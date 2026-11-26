@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Guide Melantica</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Mode d’emploi de Melantica – Paré à Naviguer : l’armement de sécurité de votre bateau selon la Division 240.">
+<link rel="icon" href="img/icone.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&display=swap">
+<style>
+  :root{
+    --bg:#F4F7FA; --surface:#FFFFFF; --surface-alt:#EAF1F8; --hairline:#E2E9F0; --border:#D3DEE9;
+    --text:#14222F; --text-dim:#55667A; --text-faint:#8797A8;
+    --navy:#022255; --accent:#0B6FB8; --accent-soft:rgba(11,111,184,.10);
+    --ok:#1F8A4C; --ok-soft:rgba(31,138,76,.12); --warn:#B86E00; --warn-soft:rgba(217,140,0,.14);
+    --ko:#C62828; --ko-soft:rgba(198,40,40,.10);
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#08131F; --surface:#0F1E2D; --surface-alt:#15283B; --hairline:#203547; --border:#2A4257;
+      --text:#E8F0F7; --text-dim:#9DB1C3; --text-faint:#6F8698;
+      --navy:#8CC4F5; --accent:#4DB0F0; --accent-soft:rgba(77,176,240,.15);
+      --ok:#4CC98A; --ok-soft:rgba(76,201,138,.15); --warn:#E6A84A; --warn-soft:rgba(230,168,74,.15);
+      --ko:#F07272; --ko-soft:rgba(240,114,114,.14);
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#08131F; --surface:#0F1E2D; --surface-alt:#15283B; --hairline:#203547; --border:#2A4257;
+    --text:#E8F0F7; --text-dim:#9DB1C3; --text-faint:#6F8698;
+    --navy:#8CC4F5; --accent:#4DB0F0; --accent-soft:rgba(77,176,240,.15);
+    --ok:#4CC98A; --ok-soft:rgba(76,201,138,.15); --warn:#E6A84A; --warn-soft:rgba(230,168,74,.15);
+    --ko:#F07272; --ko-soft:rgba(240,114,114,.14);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth; scroll-padding-top:70px}
+  body{margin:0; padding:0 16px 60px; background:var(--bg); color:var(--text);
+    font:16px/1.55 -apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;}
+  h1,h2,h3{font-family:'Manrope',-apple-system,sans-serif; color:var(--navy); text-wrap:balance; line-height:1.25}
+  .wrap{max-width:680px; margin:0 auto}
+  a{color:var(--accent)}
+
+  .topbar{position:sticky; top:0; z-index:20; margin:0 -16px; padding:10px 16px;
+    background:color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--hairline); display:flex; align-items:center; gap:10px}
+  .topbar img{width:32px; height:32px; border-radius:8px}
+  .topbar .name{flex:1; font:800 15px 'Manrope',sans-serif; color:var(--navy); letter-spacing:1px}
+  .topbar .name small{display:block; font:500 11px -apple-system,sans-serif; color:var(--text-faint); letter-spacing:.2px}
+  .menu-btn{appearance:none; border:1px solid var(--border); background:var(--surface); color:var(--text);
+    border-radius:10px; padding:8px 12px; font:700 13px inherit; cursor:pointer}
+  nav.toc{display:none; position:sticky; top:58px; z-index:19; margin:12px 0; padding:8px; border-radius:14px;
+    background:var(--surface); border:1px solid var(--hairline); box-shadow:0 14px 30px -14px rgba(0,0,0,.3);
+    grid-template-columns:1fr 1fr; gap:2px; max-height:70vh; overflow:auto}
+  nav.toc.open{display:grid}
+  nav.toc a{color:var(--text-dim); text-decoration:none; font-size:13px; font-weight:600; padding:8px 9px; border-radius:8px}
+  nav.toc a:hover{background:var(--surface-alt); color:var(--accent)}
+
+  .hero{text-align:center; padding:36px 0 8px}
+  .hero img{width:84px; height:84px; border-radius:20px; box-shadow:0 10px 24px -10px rgba(2,34,85,.5)}
+  .hero h1{margin:14px 0 2px; font-size:30px; letter-spacing:3px}
+  .hero .sub{color:var(--accent); font-weight:700; margin:0}
+  .hero p.lead{color:var(--text-dim); margin:14px auto 0; max-width:520px}
+
+  section{margin-top:44px}
+  h2{font-size:23px; margin:0 0 10px; padding-top:6px; border-top:1px solid var(--hairline); padding-top:28px}
+  h3{font-size:17px; margin:22px 0 6px}
+  p{margin:8px 0}
+  ul,ol{padding-left:22px; margin:8px 0} li{margin:4px 0}
+  .dim{color:var(--text-dim)}
+  .card{background:var(--surface); border:1px solid var(--hairline); border-radius:14px; padding:14px 16px; margin:12px 0}
+  .note{border-left:4px solid var(--accent); background:var(--accent-soft); border-radius:10px; padding:10px 14px; margin:14px 0}
+  .warn{border-left:4px solid var(--warn); background:var(--warn-soft); border-radius:10px; padding:10px 14px; margin:14px 0}
+  .tag{display:inline-block; border-radius:99px; padding:1px 9px; font-size:13px; font-weight:700; white-space:nowrap}
+  .t-ok{background:var(--ok-soft); color:var(--ok)} .t-warn{background:var(--warn-soft); color:var(--warn)} .t-ko{background:var(--ko-soft); color:var(--ko)}
+  .shot{display:flex; gap:18px; align-items:flex-start; margin:14px 0}
+  .shot figure{flex:none; margin:0; width:210px}
+  .shot img, figure img{width:100%; border-radius:18px; border:1px solid var(--border); box-shadow:0 12px 26px -14px rgba(0,0,0,.35); display:block}
+  .shot .txt{flex:1; min-width:0}
+  figcaption{font-size:12px; color:var(--text-faint); text-align:center; margin-top:6px}
+  @media (max-width:560px){ .shot{flex-direction:column; align-items:center} .shot figure{width:min(260px,80vw)} }
+  table{width:100%; border-collapse:collapse; font-size:14px; margin:10px 0}
+  td,th{border-bottom:1px solid var(--hairline); padding:7px 6px; text-align:left; vertical-align:top}
+  th{color:var(--text-dim); font-weight:700; font-size:13px}
+  .steps{counter-reset:s; list-style:none; padding:0}
+  .steps li{counter-increment:s; position:relative; padding-left:38px; margin:12px 0}
+  .steps li::before{content:counter(s); position:absolute; left:0; top:0; width:26px; height:26px; border-radius:99px;
+    background:var(--navy); color:var(--bg); font:800 14px/26px 'Manrope',sans-serif; text-align:center}
+  footer{margin-top:50px; color:var(--text-faint); font-size:13px; text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="topbar">
+  <img src="img/icone.png" alt="">
+  <div class="name">MELANTICA<small>Mode d’emploi</small></div>
+  <button class="menu-btn" onclick="document.getElementById('toc').classList.toggle('open')" aria-controls="toc">☰ Sommaire</button>
+</div>
+<nav class="toc" id="toc" onclick="if(event.target.tagName==='A')this.classList.remove('open')">
+  <a href="#principe">Le principe</a>
+  <a href="#demarrer">Bien démarrer</a>
+  <a href="#accueil">L’accueil</a>
+  <a href="#reglages">Régler un bateau</a>
+  <a href="#bateau">La page du bateau</a>
+  <a href="#article">Un équipement</a>
+  <a href="#gilets">Gilets</a>
+  <a href="#extincteurs">Extincteurs</a>
+  <a href="#depart">Avant départ</a>
+  <a href="#courses">Courses</a>
+  <a href="#pdf">Fiche PDF</a>
+  <a href="#carburant">Carburant</a>
+  <a href="#location">Location et prêt</a>
+  <a href="#rappels">Rappels et widget</a>
+  <a href="#sauvegarde">Sauvegarde</a>
+  <a href="#abonnement">Essai et abonnement</a>
+  <a href="#faq">Questions fréquentes</a>
+  <a href="#reglementation">Réglementation</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<header class="hero">
+  <img src="img/icone.png" alt="Icône Melantica">
+  <h1>MELANTICA</h1>
+  <p class="sub">Paré à Naviguer</p>
+  <p class="lead">L’armement de sécurité de votre bateau selon la Division 240 : ce qui est exigé, ce qui est à bord, ce qui se périme — et si vous êtes paré pour la sortie prévue.</p>
+</header>
+
+<section id="principe">
+<h2>Le principe</h2>
+<p>Melantica calcule le matériel d’armement et de sécurité <b>exigé pour votre bateau</b> d’après la Division 240 (règlement de la plaisance en mer), selon son type, sa motorisation, ses aménagements, la distance d’un abri prévue et le nombre de personnes à bord.</p>
+<p>Vous indiquez ce qui est à bord et les dates de péremption ; l’appli vous dit, pour chaque catégorie de navigation, si vous êtes <span class="tag t-ok">✓ apte</span> ou ce qui manque, et vous prévient avant les échéances.</p>
+<table>
+  <tr><th>Catégorie</th><th>Distance d’un abri</th><th>Article</th></tr>
+  <tr><td><b>Basique</b></td><td>moins de 2 milles</td><td>240-2.03</td></tr>
+  <tr><td><b>Côtier</b></td><td>2 à 6 milles</td><td>240-2.04</td></tr>
+  <tr><td><b>Semi-hauturier</b></td><td>6 à 60 milles</td><td>240-2.05</td></tr>
+  <tr><td><b>Hauturier</b></td><td>60 milles et plus</td><td>240-2.06</td></tr>
+</table>
+<p class="dim">Les catégories s’additionnent : l’armement côtier comprend le basique, le semi-hauturier comprend le côtier, etc.</p>
+<div class="note"><b>Vos données restent sur votre téléphone.</b> Pas de compte, pas de serveur : rien n’est collecté. Pensez simplement à faire des <a href="#sauvegarde">sauvegardes</a>.</div>
+</section>
+
+<section id="demarrer">
+<h2>Bien démarrer</h2>
+<ol class="steps">
+  <li><b>Lisez l’avertissement</b> au premier lancement puis touchez « J’ai compris ». Melantica est un aide-mémoire : le chef de bord reste responsable de son armement (art. 240-1.03).</li>
+  <li><b>Ajoutez votre bateau</b> (« + Ajouter un bateau ») : nom, type, zone de navigation habituelle, motorisation, aménagements… Voir <a href="#reglages">Régler un bateau</a>.</li>
+  <li><b>Suivez la carte « Premiers pas »</b> sur la page du bateau : saisir les gilets, les extincteurs, cocher ce qui est à bord, entrer les dates, faire une première sauvegarde. Vous pouvez la masquer à tout moment.</li>
+  <li><b>Avant chaque sortie</b>, réglez sur l’accueil la distance d’un abri prévue et le nombre de personnes : le verdict se met à jour.</li>
+</ol>
+</section>
+
+<section id="accueil">
+<h2>L’accueil</h2>
+<div class="shot">
+  <figure><img src="img/accueil.jpg" alt="Accueil avec un voilier"><figcaption>Accueil : un bateau, sa jauge, la prochaine sortie</figcaption></figure>
+  <div class="txt">
+    <p>Chaque bateau a sa carte :</p>
+    <ul>
+      <li><b>Photo ou silhouette</b> du bateau, son nom et son type. Touchez le nom pour ouvrir la <a href="#bateau">page du bateau</a>.</li>
+      <li><b>Pastille d’état</b> : <span class="tag t-warn">Bientôt</span> quand une échéance approche, <span class="tag t-ko">Périmé</span> quand un équipement a dépassé sa date.</li>
+      <li><b>Jauge carburant</b> (si le suivi est activé) avec les litres restants et la date de la dernière saisie ; touchez-la pour ouvrir la page <a href="#carburant">Carburant</a>.</li>
+      <li><b>Prochaine sortie</b> : la distance d’un abri prévue (Basique, Côtier, Semi-hauturier, Hauturier).</li>
+      <li><b>Sortie par</b> (bateaux loués ou prêtés) : Moi, Location ou Prêt — voir <a href="#location">Location et prêt</a>.</li>
+      <li><b>À bord</b> : adultes et enfants de 30 kg ou moins. Les bébés de moins d’un an ne comptent pas.</li>
+    </ul>
+  </div>
+</div>
+<p>En dessous, l’appli affiche les avertissements (gilets en nombre insuffisant, radeau trop petit, plaque du constructeur dépassée…) puis les catégories pour lesquelles vous êtes apte, en vert. Si la catégorie choisie pour la prochaine sortie n’est pas atteinte, elle apparaît <span class="tag t-ko">✗ en rouge</span> avec « Non apte pour la prochaine sortie ».</p>
+<p>En bas de page : <b>Ajouter un bateau</b>, <b>Sauvegarde et restauration</b> (avec la date de la dernière) et <b>Rappels de péremption</b>. Le bouton <b>À propos</b>, en haut à droite, donne l’état de l’abonnement, la réglementation appliquée et l’avertissement.</p>
+</section>
+
+<section id="reglages">
+<h2>Régler un bateau</h2>
+<div class="shot">
+  <figure><img src="img/reglages.jpg" alt="Paramètres du bateau"><figcaption>Réglages du bateau</figcaption></figure>
+  <div class="txt">
+    <p>Depuis la page du bateau, touchez <b>Réglages</b> en haut à droite. Tout ce que vous indiquez sert au calcul de l’armement exigé :</p>
+    <ul>
+      <li><b>Nom</b> et <b>photo du bateau</b> (prise sur le moment ou choisie dans vos photos ; elle reste sur ce téléphone).</li>
+      <li><b>Type</b> : voilier monocoque, multicoque, bateau à moteur, semi-rigide. Il règle notamment les harnais (un par personne sur un voilier).</li>
+      <li><b>Zone de navigation</b> habituelle (modifiable avant chaque sortie sur l’accueil).</li>
+      <li><b>Motorisation</b> : sans moteur, hors-bord, in-bord diesel ou essence, nombre et puissance des moteurs, système fixe d’extinction. Elle détermine les extincteurs du moteur.</li>
+      <li><b>Carburant</b> (bateau à moteur) : « Voulez-vous suivre la quantité de carburant ? », puis le nombre de réservoirs et la capacité de chacun.</li>
+    </ul>
+  </div>
+</div>
+<h3>Aménagements</h3>
+<p>Cuisine ou chauffage (aucun, sans flamme, gaz / flamme nue), espace habitable avec couchette, poste de barre dans un local fermé, installation électrique de plus de 120 V continu ou 50 V alternatif (prise de quai 230 V, convertisseur). Ils servent au calcul des extincteurs (annexe 240-A.3) et du moyen d’assèchement.</p>
+<h3>Particularités</h3>
+<table>
+  <tr><td><b>Hors-bord avec coupe-circuit</b></td><td>Commande à la barre ou déportée : coupe-circuit relié au pilote et un second à bord (240-2.01 §7).</td></tr>
+  <tr><td><b>Navigation en Méditerranée</b></td><td>Pas d’obligation d’annuaire des marées.</td></tr>
+  <tr><td><b>Moins de 250 kg lège</b></td><td>Voilier, ou moteur ≤ 4,5 kW : dispense de ligne de mouillage.</td></tr>
+  <tr><td><b>Navire auto-videur</b></td><td>Sans espace habitable, dispense du moyen d’assèchement manuel.</td></tr>
+  <tr><td><b>Reconnu insubmersible</b></td><td>Série reconnue par l’administration pour la catégorie pratiquée : radeau non exigé (240-2.14 II).</td></tr>
+  <tr><td><b>Annexe à bord</b></td><td>Au-delà de 300 m de la côte : lampe étanche et un gilet 50 N par personne dans l’annexe (240-2.09).</td></tr>
+</table>
+<h3>Location / prêt</h3>
+<p>Non, Prêté ou Loué, avec l’immatriculation, le propriétaire et le loueur ou prêteur. Voir <a href="#location">Location et prêt</a>.</p>
+<h3>Nombre maximal de personnes</h3>
+<p>Recopiez la <b>plaque du constructeur</b> pour chaque catégorie de conception (A, B, C, D). L’appli vous avertit si l’équipage de la sortie dépasse le maximum (240-2.01 1°). Laissez 0 si la catégorie n’y figure pas.</p>
+<h3>Alertes de péremption</h3>
+<p>Le nombre de jours avant l’échéance où un équipement passe en <span class="tag t-warn">Bientôt</span> et déclenche les rappels (60 jours par défaut).</p>
+<p class="dim">Tout en bas : <b>Supprimer ce bateau</b> (définitif, pensez à sauvegarder avant).</p>
+</section>
+
+<section id="bateau">
+<h2>La page du bateau</h2>
+<div class="shot">
+  <figure><img src="img/bateau.jpg" alt="Page du bateau"><figcaption>Le verdict et les outils</figcaption></figure>
+  <div class="txt">
+    <p>En haut, la <b>prochaine sortie</b> (comme sur l’accueil) et le <b>verdict</b> :</p>
+    <ul>
+      <li>le nombre d’équipements obligatoires à bord, et ceux qui sont bientôt ou déjà périmés ;</li>
+      <li>« Apte à la navigation … » : la catégorie la plus haute atteinte ;</li>
+      <li>une pastille par catégorie, la catégorie de la sortie entourée ;</li>
+      <li>pour la première catégorie non atteinte, ce qui manque ou est périmé.</li>
+    </ul>
+    <p>Puis les <b>outils</b> : <a href="#depart">Avant départ</a>, <a href="#courses">Courses</a>, <a href="#pdf">Fiche PDF</a>, <a href="#carburant">Carburant</a> et <a href="#location">Location</a> selon le bateau.</p>
+  </div>
+</div>
+<div class="shot">
+  <figure><img src="img/liste.jpg" alt="Liste d’armement"><figcaption>La liste d’armement</figcaption></figure>
+  <div class="txt">
+    <h3 style="margin-top:0">La liste d’armement</h3>
+    <p>Les équipements sont rangés par catégorie, avec l’article de la Division 240. Toutes les catégories sont listées, pour que vous puissiez saisir tout ce qui est à bord ; celles au-delà de la prochaine sortie portent la mention « Pas exigé pour la prochaine sortie ».</p>
+    <ul>
+      <li><b>La case à gauche</b> : à bord / pas à bord.</li>
+      <li><b>Touchez la ligne</b> pour le détail : quantité, dates, photos, notes.</li>
+      <li><b>Filtres</b> : Tout, Manquants, À renouveler.</li>
+      <li><b>Recommandés</b> : ce que le texte conseille sans l’exiger (VHF portable en solitaire, communication par satellite au large…).</li>
+      <li><b>Articles personnels</b> : ajoutez votre propre matériel (jumelles, outillage…) avec ses dates.</li>
+    </ul>
+    <p class="dim">Quand vous revenez d’un équipement, la liste reste là où vous étiez.</p>
+  </div>
+</div>
+</section>
+
+<section id="article">
+<h2>Un équipement en détail</h2>
+<div class="shot">
+  <figure><img src="img/article.jpg" alt="Détail des feux à main"><figcaption>Feux à main : une date par feu</figcaption></figure>
+  <div class="txt">
+    <ul>
+      <li><b>Ce qui est exigé</b> : description, article, quantité.</li>
+      <li><b>Quantité à bord</b> pour le matériel compté à l’unité (feux, harnais, radeaux…). Pour un radeau, indiquez aussi sa <b>capacité</b> : le total doit couvrir tout l’équipage.</li>
+      <li><b>Bon à savoir</b> : à quoi sert l’équipement, comment s’en servir et l’entretenir.</li>
+      <li><b>Dates d’échéance</b> au format JJ/MM/AAAA ou MM/AAAA : une par unité, ou « Même date pour tous ».</li>
+      <li><b>Calculer depuis la date de fabrication</b> : l’appli propose la durée de vie habituelle (3 ans pour un feu à main…). Une date imprimée sur le matériel fait toujours foi.</li>
+      <li><b>Photos</b> de l’étiquette ou du certificat, et une <b>note</b> (emplacement, marque, n° de série).</li>
+    </ul>
+    <p>Chaque date prend une pastille <span class="tag t-ok">OK</span>, <span class="tag t-warn">Bientôt</span> ou <span class="tag t-ko">Périmé</span> ; un équipement périmé ne compte plus pour le verdict.</p>
+  </div>
+</div>
+</section>
+
+<section id="gilets">
+<h2>Gilets (EIF)</h2>
+<div class="shot">
+  <figure><img src="img/gilets.jpg" alt="Écran des gilets"><figcaption>Gilets : exigences et tailles</figcaption></figure>
+  <div class="txt">
+    <p>Les gilets se saisissent un par un : niveau (50, 100, 150 ou 275 N), gilet enfant ou adulte, nom, date de révision (gilets gonflables) et photos. En haut, l’appli montre ce qui est exigé pour chaque catégorie :</p>
+    <ul>
+      <li><b>Basique</b> : 50 N par adulte ;</li>
+      <li><b>Côtier</b> : 100 N ;</li>
+      <li><b>Semi-hauturier et hauturier</b> : 150 N pour chaque personne ;</li>
+      <li><b>Enfants de 30 kg ou moins</b> : 100 N quelle que soit la distance, 150 N à partir du semi-hauturier.</li>
+    </ul>
+    <p>Un gilet de niveau supérieur compte pour un niveau inférieur.</p>
+    <p><b>Combinaisons portées</b> (néoprène ou sèche) : elles remplacent le gilet d’un adulte en basique et, pour un nageur, en côtier si elles flottent d’au moins 50 N et sont de couleur vive.</p>
+    <p>Le tableau <b>Bonne taille</b> rappelle la flottabilité minimale selon le poids (annexe 240-A.4).</p>
+  </div>
+</div>
+</section>
+
+<section id="extincteurs">
+<h2>Extincteurs</h2>
+<div class="shot">
+  <figure><img src="img/extincteurs.jpg" alt="Écran des extincteurs"><figcaption>Un extincteur et son étiquette</figcaption></figure>
+  <div class="txt">
+    <p>En haut, les <b>points à protéger</b> sur votre bateau, calculés d’après l’annexe 240-A.3 : moteur hors-bord (selon la puissance), compartiment moteur in-bord, cuisine ou chauffage, couchettes, poste de barre fermé, installation électrique (extincteur diélectrique).</p>
+    <ol>
+      <li>Indiquez le <b>nombre d’extincteurs</b> à bord.</li>
+      <li>Pour chacun, choisissez le <b>modèle lu sur l’étiquette</b> (5A/34B, 8A/68B, 34B…). Aucun n’est présélectionné.</li>
+      <li>L’appli demande alors <b>ce qu’il protège</b> et s’il porte le <b>pictogramme diélectrique</b>.</li>
+      <li>Ajoutez la date de péremption ou de prochaine vérification et, si vous voulez, des photos.</li>
+    </ol>
+    <p>Un même extincteur peut protéger plusieurs points s’il respecte la distance de chacun. Avec une cuisine à flamme nue, un 8A/68B dispense de couverture anti-feu ; avec un 5A/34B, la couverture EN 1869 est exigée.</p>
+    <p class="dim">Bateau marqué CE : le manuel du propriétaire prime sur l’annexe.</p>
+  </div>
+</div>
+</section>
+
+<section id="depart">
+<h2>Avant départ</h2>
+<div class="shot">
+  <figure><img src="img/depart.jpg" alt="Check-list avant départ"><figcaption>La check-list de sortie</figcaption></figure>
+  <div class="txt">
+    <p>Une check-list à cocher avant de larguer les amarres : météo et marée, niveaux moteur, carburant, batteries et feux, cales, vannes, VHF, briefing de l’équipage…</p>
+    <ul>
+      <li>En haut, le rappel de l’armement exigé pour la sortie et ce qui manque.</li>
+      <li><b>Ajouter un point</b> : vos propres vérifications, gardées d’une sortie à l’autre.</li>
+      <li><b>↺ Nouvelle sortie</b> efface les coches.</li>
+    </ul>
+    <p class="dim">Ce sont de bonnes pratiques, pas des obligations réglementaires.</p>
+  </div>
+</div>
+</section>
+
+<section id="courses">
+<h2>Courses</h2>
+<div class="shot">
+  <figure><img src="img/courses.jpg" alt="Liste de courses"><figcaption>Ce qu’il faut acheter ou remplacer</figcaption></figure>
+  <div class="txt">
+    <p>La liste de ce qu’il faut acheter pour la prochaine sortie : le matériel <b>manquant</b>, le matériel <b>périmé à remplacer</b> et ce qui sera <b>bientôt périmé</b>.</p>
+    <p><b>Partager la liste</b> l’envoie par message, e-mail ou dans vos notes, pour l’avoir sous la main au shipchandler.</p>
+  </div>
+</div>
+</section>
+
+<section id="pdf">
+<h2>Fiche PDF</h2>
+<p>Une fiche d’armement imprimable : bateau, catégorie, verdict, chaque équipement exigé avec son état et ses échéances, l’inventaire des extincteurs et des gilets, vos articles personnels. Elle s’ouvre dans le partage du téléphone : imprimer, enregistrer dans Fichiers, envoyer par e-mail. Pratique à garder à bord ou à montrer lors d’un contrôle.</p>
+</section>
+
+<section id="carburant">
+<h2>Carburant</h2>
+<div class="shot">
+  <figure><img src="img/carburant.jpg" alt="Page carburant"><figcaption>Le suivi du carburant</figcaption></figure>
+  <div class="txt">
+    <p>À activer dans les réglages d’un bateau à moteur (ou d’un voilier motorisé) : « Voulez-vous suivre la quantité de carburant ? », puis le nombre de réservoirs et leur capacité.</p>
+    <ul>
+      <li><b>Ajouter</b> : le carburant mis dans les réservoirs. Une quantité <b>négative</b> en retire (vidange d’un réservoir).</li>
+      <li><b>Plein</b> : remet les réservoirs à leur capacité totale.</li>
+      <li><b>Consommé</b> : retire ce qui a été brûlé.</li>
+    </ul>
+    <p>La date est celle du jour, modifiable pour une opération saisie après coup. L’appli prévient si la saisie dépasse la capacité totale ou rend la quantité négative. L’onglet <b>Suivi</b> liste toutes les opérations ; une opération supprimée est recalculée.</p>
+    <p>La jauge apparaît aussi sur l’accueil, à droite du nom du bateau.</p>
+  </div>
+</div>
+</section>
+
+<section id="location">
+<h2>Location et prêt</h2>
+<p>Si vous louez ou prêtez votre bateau, déclarez-le dans les réglages (« Location / prêt » : Prêté ou Loué) avec l’immatriculation, le propriétaire et le loueur ou prêteur. Le chapitre 3 de la Division 240 s’applique alors.</p>
+<div class="shot">
+  <figure><img src="img/location-sortie.jpg" alt="Sortie par location"><figcaption>« Sortie par » sur la page du bateau</figcaption></figure>
+  <div class="txt">
+    <h3 style="margin-top:0">Qui part en mer ?</h3>
+    <p>La prochaine sortie propose <b>Sortie par : Moi / Location / Prêt</b>.</p>
+    <ul>
+      <li><b>Moi</b> : vous naviguez vous-même, seul l’armement de la catégorie compte.</li>
+      <li><b>Location</b> : la <b>vérification spéciale annuelle</b> doit être à jour et, au-delà de 2 milles (moteur de plus de 4,5 kW ou voilier de plus de 250 kg), il faut en plus un <b>GPS</b>, un <b>document de consignes</b> (assèchement, incendie, abandon) et une <b>VHF</b> (240-3.03).</li>
+      <li><b>Prêt</b> : pas de matériel en plus, mais une déclaration préalable signée.</li>
+    </ul>
+    <p class="dim">Par défaut, la sortie suit ce qui est déclaré dans les réglages : choisissez « Moi » quand vous partez vous-même.</p>
+  </div>
+</div>
+<div class="shot">
+  <figure><img src="img/location.jpg" alt="Outil Location"><figcaption>Les documents à imprimer</figcaption></figure>
+  <div class="txt">
+    <h3 style="margin-top:0">L’outil Location</h3>
+    <ul>
+      <li><b>Registre de vérification spéciale (PDF)</b> — modèle de l’annexe 240-A.2, prérempli avec le bateau et les dates saisies dans l’appli. À remplir et signer à chaque vérification annuelle (avant la première location, puis tous les ans). Une copie est jointe au contrat de location et gardée à bord si le bateau est habitable.</li>
+      <li><b>Déclaration préalable (PDF)</b> — modèle de l’annexe 240-A.6, à faire remplir et signer par le locataire ou l’emprunteur avant chaque location ou prêt, puis à contresigner. Un exemplaire reste à bord, l’autre chez vous.</li>
+    </ul>
+  </div>
+</div>
+<div class="warn"><b>À vérifier aussi, hors Division 240 :</b> votre assurance (une assurance plaisance ordinaire ne couvre généralement pas la location), la déclaration des revenus de location, et la location avec skipper, qui relève d’un usage commercial bien plus encadré — renseignez-vous auprès des Affaires maritimes.</div>
+</section>
+
+<section id="rappels">
+<h2>Rappels et widget</h2>
+<div class="shot">
+  <figure><img src="img/rappels.jpg" alt="Réglage des rappels"><figcaption>Heure et moments des rappels</figcaption></figure>
+  <div class="txt">
+    <p>Melantica envoie une <b>notification</b> avant chaque échéance. Dans <b>Rappels de péremption</b> (accueil ou À propos) :</p>
+    <ul>
+      <li><b>Heure des rappels</b> ;</li>
+      <li><b>Automatique</b> : au délai d’alerte de chaque bateau puis le jour J ;</li>
+      <li>ou vos propres moments : 90, 60, 30, 15, 7 jours avant, la veille, le jour J (plusieurs possibles) ;</li>
+      <li><b>Envoyer une notification d’essai</b> pour vérifier que tout fonctionne.</li>
+    </ul>
+    <p class="dim">Autorisez les notifications quand le téléphone le demande ; sinon, réactivez-les dans les réglages du téléphone.</p>
+    <h3>Widget (iPhone et iPad)</h3>
+    <p>Ajoutez le widget <b>Melantica</b> à votre écran d’accueil ou de verrouillage : il affiche l’état de l’armement de vos bateaux (✓ ou ✗, périmés et bientôt périmés) sans ouvrir l’appli.</p>
+  </div>
+</div>
+</section>
+
+<section id="sauvegarde">
+<h2>Sauvegarde et restauration</h2>
+<div class="shot">
+  <figure><img src="img/sauvegarde.jpg" alt="Écran de sauvegarde"><figcaption>Sauvegarder et restaurer</figcaption></figure>
+  <div class="txt">
+    <p>Vos données ne sont que sur ce téléphone : en cas de perte ou de changement d’appareil, seule une sauvegarde permet de les retrouver.</p>
+    <ul>
+      <li><b>Créer et envoyer une sauvegarde</b> : un fichier avec tous vos bateaux, équipements, dates, gilets et extincteurs, à envoyer où vous voulez (e-mail, Fichiers / iCloud Drive, Google Drive…).</li>
+      <li><b>Choisir une sauvegarde…</b> : restaure un fichier Melantica ; son contenu remplace les données actuelles.</li>
+    </ul>
+    <p>L’appli vous propose une sauvegarde dès la première modification de votre armement. Si vous touchez « Plus tard », elle ne vous le redemande qu’au prochain lancement.</p>
+    <p class="dim">Les photos restent sur le téléphone et ne sont pas incluses dans la sauvegarde.</p>
+  </div>
+</div>
+</section>
+
+<section id="abonnement">
+<h2>Essai gratuit et abonnement</h2>
+<ul>
+  <li><b>2 mois d’essai gratuit</b> dès la première ouverture : l’appli est complète, sans inscription ni moyen de paiement.</li>
+  <li>Ensuite, <b>abonnement annuel</b> (4,99 € par an) pour continuer à saisir et modifier votre armement, recevoir les rappels, gérer plusieurs bateaux et restaurer une sauvegarde.</li>
+  <li>Sans abonnement, tout reste <b>consultable</b> : vos bateaux, la liste exigée, les dates. Les modifications et les rappels sont suspendus.</li>
+</ul>
+<p>Dans <b>À propos → Abonnement</b> : l’état de votre abonnement (ou la date de fin de l’essai), <b>S’abonner</b>, <b>Restaurer mes achats</b> (nouveau téléphone, réinstallation) et <b>Gérer mon abonnement</b>. L’abonnement se renouvelle chaque année sauf résiliation au moins 24 heures avant l’échéance, depuis les réglages de votre compte App Store ou Google Play.</p>
+</section>
+
+<section id="faq">
+<h2>Questions fréquentes</h2>
+<h3>Quelle catégorie choisir ?</h3>
+<p>Celle de la distance <b>d’un abri</b> que vous comptez atteindre pendant la sortie (pas la distance de votre port). Un abri est un endroit de la côte où le bateau et son équipage peuvent se mettre en sécurité et repartir sans assistance, compte tenu de la météo du moment.</p>
+<h3>Mon bateau est marqué CE</h3>
+<p>Pour les extincteurs, le manuel du propriétaire prime : installez-les comme il l’indique, et utilisez l’appli pour suivre leurs dates.</p>
+<h3>Pourquoi un équipement que j’ai coché ne compte-t-il pas ?</h3>
+<p>Il est probablement périmé (pastille rouge), en quantité insuffisante, ou — pour un radeau — de capacité inférieure au nombre de personnes à bord. Ouvrez-le pour le voir.</p>
+<h3>Je change de téléphone</h3>
+<p>Créez une sauvegarde sur l’ancien, installez Melantica sur le nouveau, puis « Choisir une sauvegarde… ». Pour l’abonnement, touchez « Restaurer mes achats » dans À propos.</p>
+<h3>Et sur iPad ou tablette ?</h3>
+<p>Melantica fonctionne aussi sur iPad et tablette, en portrait comme en paysage. Les données de chaque appareil sont séparées : passez par une sauvegarde pour les transférer.</p>
+<h3>Le pavillon national est-il obligatoire ?</h3>
+<p>Il fait partie de l’armement basique mais n’est exigé qu’<b>en dehors des eaux territoriales</b> (au-delà de 12 milles des côtes) : toujours en hauturier, en semi-hauturier si vous dépassez 12 milles.</p>
+</section>
+
+<section id="reglementation">
+<h2>Réglementation et avertissement</h2>
+<p>Référence : <b>Division 240</b> du règlement annexé à l’arrêté du 23 novembre 1987, modifiée en dernier lieu par l’arrêté du 21 mai 2026 (JORF du 8 juin 2026). Le texte officiel est publié par le ministère chargé de la mer.</p>
+<div class="warn">Melantica est un aide-mémoire. Ce n’est pas un document officiel et il n’est pas édité par l’administration. Seul fait foi le texte de la Division 240 en vigueur et, pour un bateau marqué CE, le manuel du propriétaire. Les résultats dépendent des informations que vous saisissez. Le chef de bord reste seul responsable de l’armement et de la sécurité de son navire (art. 240-1.03).</div>
+</section>
+
+<section id="contact">
+<h2>Contact</h2>
+<p>Une question, un bug, une remarque sur la réglementation : <a href="mailto:aticrewappli@gmail.com">aticrewappli@gmail.com</a>.</p>
+<p><a href="conditions.html">Conditions d’utilisation</a> · <a href="confidentialite.html">Politique de confidentialité</a> · <a href="support.html">Assistance</a></p>
+</section>
+
+<footer>Melantica — Paré à Naviguer · Guide mis à jour le 26 novembre 2026<br>Eddy Dussau, entrepreneur individuel · SIRET 420 682 890 00025</footer>
+</div>
+</body>
+</html>
